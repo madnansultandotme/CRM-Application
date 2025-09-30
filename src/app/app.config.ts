@@ -1,0 +1,26 @@
+import { ApplicationConfig, importProvidersFrom } from '@angular/core';
+import { provideRouter } from '@angular/router';
+import { provideHttpClient, withInterceptors } from '@angular/common/http';
+import { provideAnimations } from '@angular/platform-browser/animations';
+import { provideStore } from '@ngrx/store';
+import { provideEffects } from '@ngrx/effects';
+import { provideStoreDevtools } from '@ngrx/store-devtools';
+
+import { routes } from './app.routes';
+import { authInterceptor } from './core/interceptors/auth.interceptor';
+import { reducers, metaReducers } from './store';
+import { AuthEffects } from './store/auth/auth.effects';
+import { ContactEffects } from './store/contacts/contact.effects';
+import { DealEffects } from './store/deals/deal.effects';
+import { TaskEffects } from './store/tasks/task.effects';
+
+export const appConfig: ApplicationConfig = {
+  providers: [
+    provideRouter(routes),
+    provideHttpClient(withInterceptors([authInterceptor])),
+    provideAnimations(),
+    provideStore(reducers, { metaReducers }),
+    provideEffects([AuthEffects, ContactEffects, DealEffects, TaskEffects]),
+    provideStoreDevtools({ maxAge: 25 })
+  ]
+};
